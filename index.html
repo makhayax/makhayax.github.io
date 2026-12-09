@@ -153,7 +153,84 @@ textarea{width:100%;min-height:90px;border:1px solid #dfe5df;border-radius:6px;p
       </section>
 
 
-      <section class="section register-section" id="register">
+      <div hidden aria-hidden="true"><section class="section register-section" id="register-original">
+        <div class="section-heading">
+          <span class="eyebrow">GET STARTED</span>
+          <h2>Join MakhayaX.</h2>
+          <p>Choose the registration that describes you. Tenant registration is free.</p>
+        </div>
+        <div class="form-tabs" role="tablist">
+          <button class="form-tab active" type="button" data-tab="tenant">I'm a tenant</button>
+          <button class="form-tab" type="button" data-tab="landlord">I'm a landlord</button>
+          <button class="form-tab" type="button" data-tab="partner">I'm an agent / manager</button>
+        </div>
+
+        <form id="tenantForm" class="registration-form active-form">
+          <input type="hidden" name="type" value="tenant">
+          <div class="form-intro"><h3>Tenant registration</h3><p>Choose the services you are interested in. Use an email address you can access; it will be used to verify your account.</p></div>
+          <div class="form-grid">
+            <div class="wide-field service-picker-wrap"><span class="field-label">Which services are you interested in?</span><details class="service-picker"><summary>Select one or more services</summary><div class="service-picker-options"><label><input type="checkbox" name="servicePick" value="Digital rental agreements"> Digital rental agreements</label><label><input type="checkbox" name="servicePick" value="Digital rent receipts"> Digital rent receipts</label><label><input type="checkbox" name="servicePick" value="Rental payment history"> Rental payment history</label><label><input type="checkbox" name="servicePick" value="Landlord / property verification"> Landlord / property verification</label><label><input type="checkbox" name="servicePick" value="More information"> More information</label></div></details><div class="selected-services" aria-live="polite">No services selected</div></div>
+            <label>Full name *<input name="fullName" required maxlength="120" placeholder="Your full name"></label>
+            <label>Mobile number *<input name="mobile" required type="tel" placeholder="e.g. 07X XXX XXXX"></label>
+            <label>Email address *<input name="email" type="email" required placeholder="Used for account verification"></label>
+            <label>Rental area / township *<input name="area" required placeholder="e.g. Tembisa"></label>
+            <div id="historyFields" class="form-grid purpose-fields hidden"><label>Landlord's name <input name="landlordName" placeholder="Optional"></label><label>Landlord's mobile number <input name="landlordMobile" type="tel" placeholder="Optional"></label><label>Monthly rent (R) <input name="rent" inputmode="decimal" placeholder="Optional"></label></div>
+            
+          </div>
+          
+
+          <p class="small-note">Looking for a room? Use the <a href="https://script.google.com/macros/s/AKfycbxoYTIA-O9gly23zgBagU_oS_bQm3OLDSBnFYcz42YSQETO4vVvvq7u4TY4lxPm78FL/exec?page=find-room">Find a room</a> page to tell us what you need and your budget. We email you when a room matches.</p>
+
+          <div class="form-grid connect-block">
+            <div class="wide-field"><span class="field-label">Connect to your landlord <em>(optional)</em></span><span class="small-note">If you rent from a landlord who uses MakhayaX, enter the reference number they gave you. We ask them to confirm you moved in. After that they approve your rent with one click and you get a PDF receipt automatically. Your name and email are shared with that landlord.</span></div>
+            <label>Landlord reference number<input name="connectLandlordRef" maxlength="40" placeholder="e.g. MXL-261128-ABC123" autocomplete="off"></label>
+            <label>Property or room<input name="connectProperty" maxlength="200" placeholder="e.g. Room 3, 63 Main Street"></label>
+            <label>Monthly rent in rand<input name="connectRent" type="number" min="1" placeholder="e.g. 1800"></label>
+            <label>Rent is due on<select name="connectDueDay"><option value="">Not sure</option><option value="1">The 1st</option><option value="2">The 2nd</option><option value="3">The 3rd</option><option value="4">The 4th</option><option value="5">The 5th</option><option value="6">The 6th</option><option value="7">The 7th</option><option value="8">The 8th</option><option value="9">The 9th</option><option value="10">The 10th</option><option value="11">The 11th</option><option value="12">The 12th</option><option value="13">The 13th</option><option value="14">The 14th</option><option value="15">The 15th</option><option value="16">The 16th</option><option value="17">The 17th</option><option value="18">The 18th</option><option value="19">The 19th</option><option value="20">The 20th</option><option value="21">The 21st</option><option value="22">The 22nd</option><option value="23">The 23rd</option><option value="24">The 24th</option><option value="25">The 25th</option><option value="26">The 26th</option><option value="27">The 27th</option><option value="28">The 28th</option><option value="29">The 29th</option><option value="30">The 30th</option><option value="31">The 31st</option></select></label>
+          </div>
+          <label class="check-row"><input type="checkbox" name="tenantConsent" required><span>I agree to the tenant registration terms and understand how my information will be used to register and administer my MakhayaX account.</span></label>
+          <input class="hp-field" name="website" tabindex="-1" autocomplete="off">
+          <button class="button button-dark submit-button" type="submit">Submit free registration</button>
+          <div class="form-message" aria-live="polite"></div>
+        </form>
+
+        <form id="landlordForm" class="registration-form">
+          <input type="hidden" name="type" value="landlord">
+          <div class="form-intro"><h3>Landlord registration</h3><p>Tell us about your rental properties and the services you are interested in. Use an email address you can access to create your account.</p></div>
+          <div class="form-grid">
+            <label>Full name *<input name="fullName" required placeholder="Your full name"></label>
+            <label>Business / property name<input name="businessName" placeholder="Optional"></label>
+            <label>Mobile number *<input name="mobile" required type="tel" placeholder="07X XXX XXXX"></label>
+            <label>Email address *<input name="email" type="email" required placeholder="Used for account verification"></label>
+            <div class="wide-field multi-location" data-field="area"><span class="field-label">Rental areas / townships <em>(add every location where you have properties)</em> *</span><div class="loc-list"><div class="loc-row"><input class="loc-input" required maxlength="80" placeholder="Where are your properties?"></div></div><button type="button" class="loc-add">+ Add another location</button></div>
+            <label>Number of rental units<input name="units" inputmode="numeric" placeholder="e.g. 5"></label>
+            <div class="wide-field service-picker-wrap"><span class="field-label">What services are you interested in?</span><details class="service-picker"><summary>Select one or more services</summary><div class="service-picker-options"><label><input type="checkbox" name="servicePick" value="Free room matching / tenant connections"> Free room matching / tenant connections</label><label><input type="checkbox" name="servicePick" value="List available rooms"> List available rooms</label><label><input type="checkbox" name="servicePick" value="Digital rental agreements"> Digital rental agreements</label><label><input type="checkbox" name="servicePick" value="Digital rent receipts"> Digital rent receipts</label><label><input type="checkbox" name="servicePick" value="Rental payment history"> Rental payment history</label><label><input type="checkbox" name="servicePick" value="Landlord / property verification"> Landlord / property verification</label><label><input type="checkbox" name="servicePick" value="More information"> More information</label></div></details><div class="selected-services" aria-live="polite">No services selected</div></div>
+          </div>
+          <label class="check-row"><input type="checkbox" name="consent" required><span>I agree that MakhayaX may contact me about this registration and process my information for this purpose.</span></label>
+          <input class="hp-field" name="website" tabindex="-1" autocomplete="off">
+          <button class="button button-dark submit-button" type="submit">Register as a landlord</button>
+          <div class="form-message" aria-live="polite"></div>
+        </form>
+
+        <form id="partnerForm" class="registration-form">
+          <input type="hidden" name="type" value="partner">
+          <div class="form-intro"><h3>Agent / property manager registration</h3><p>For rental agents and property managers who manage properties on behalf of landlords. Use an email address you can access to create your account.</p></div>
+          <div class="form-grid">
+            <label>Full name *<input name="fullName" required placeholder="Your full name"></label>
+            <label>Organisation<input name="organisation" placeholder="Agency or company name"></label>
+            <label>Your role<input name="role" placeholder="Agent / Property manager"></label>
+            <label>Mobile number *<input name="mobile" required type="tel" placeholder="07X XXX XXXX"></label>
+            <label>Email address *<input name="email" type="email" required placeholder="Used for account verification"></label>
+            <div class="wide-field multi-location" data-field="area"><span class="field-label">Areas managed <em>(add every location you manage)</em> *</span><div class="loc-list"><div class="loc-row"><input class="loc-input" required maxlength="80" placeholder="e.g. Tembisa"></div></div><button type="button" class="loc-add">+ Add another location</button></div>
+            <label>Number of units managed<input name="units" inputmode="numeric" placeholder="Optional"></label>
+            <div class="wide-field service-picker-wrap"><span class="field-label">Interested services</span><details class="service-picker"><summary>Select one or more services</summary><div class="service-picker-options"><label><input type="checkbox" name="servicePick" value="Free room matching / tenant connections"> Free room matching / tenant connections</label><label><input type="checkbox" name="servicePick" value="List available rooms"> List available rooms</label><label><input type="checkbox" name="servicePick" value="Digital rental agreements"> Digital rental agreements</label><label><input type="checkbox" name="servicePick" value="Digital rent receipts"> Digital rent receipts</label><label><input type="checkbox" name="servicePick" value="Rental payment history"> Rental payment history</label><label><input type="checkbox" name="servicePick" value="Landlord / property verification"> Landlord / property verification</label><label><input type="checkbox" name="servicePick" value="Portfolio administration"> Portfolio administration</label><label><input type="checkbox" name="servicePick" value="More information"> More information</label></div></details><div class="selected-services" aria-live="polite">No services selected</div></div>
+          </div>
+          <label class="check-row"><input type="checkbox" name="consent" required><span>I agree that MakhayaX may contact me about this registration and process my information for this purpose.</span></label>
+          <input class="hp-field" name="website" tabindex="-1" autocomplete="off">
+          <button class="button button-dark submit-button" type="submit">Register as an agent / manager</button>
+          <div class="form-message" aria-live="polite"></div>
+        </form>
+      </section></div><section class="section register-section" id="register">
         <div class="section-heading">
           <span class="eyebrow">GET STARTED</span>
           <h2>Join MakhayaX.</h2>
@@ -172,7 +249,18 @@ textarea{width:100%;min-height:90px;border:1px solid #dfe5df;border-radius:6px;p
 
       <section class="section" id="reviews">
         <div class="section-heading"><span class="eyebrow">REPORT OR FEEDBACK</span><h2>Report a concern or share your experience.</h2><p>Report a suspicious landlord or listing, a payment problem, or send a review or suggestion. Reports go straight to the MakhayaX team. Reviews are checked before any public display. If you are in immediate danger, contact the emergency services.</p></div>
-        <div class="hs-cta" style="justify-content:center;flex-wrap:wrap;gap:12px;display:flex">
+        <div hidden aria-hidden="true"><form id="reviewForm" class="registration-form active-form">
+          <div class="form-grid">
+            <label class="wide-field">What would you like to do? *<select name="kind" required><option value="Review">Share a review or suggestion</option><option value="Report: suspicious landlord or listing">Report a suspicious landlord or listing</option><option value="Report: payment or receipt problem">Report a payment or receipt problem</option><option value="Report: other concern">Report another concern</option></select></label>
+            <label>Full name *<input name="name" required maxlength="120"></label>
+            <label>Your role *<select name="role" required><option value="">Choose one</option><option>Tenant</option><option>Landlord</option><option>Agent / property manager</option><option>Other</option></select></label>
+            <label>Email address *<input name="email" type="email" required placeholder="Used for account verification"></label>
+            <label>Rating (for reviews)<select name="rating"><option value="">Choose a rating</option><option value="5">5 — Excellent</option><option value="4">4 — Good</option><option value="3">3 — Average</option><option value="2">2 — Poor</option><option value="1">1 — Very poor</option></select></label>
+            <label class="wide-field">Details *<textarea name="review" required maxlength="1500" placeholder="Tell us what happened or share your feedback. Do not include passwords."></textarea></label>
+          </div>
+          <input class="hp-field" name="website" tabindex="-1" autocomplete="off">
+          <button class="button button-dark submit-button" type="submit">Submit</button><div class="form-message" aria-live="polite"></div>
+        </form></div><div class="hs-cta" style="justify-content:center;flex-wrap:wrap;gap:12px;display:flex">
           <a class="button button-dark" href="https://wa.me/27684804970" target="_blank" rel="noopener">Report or give feedback on WhatsApp</a>
           <a class="button button-outline" href="mailto:makhayax0@gmail.com">Email MakhayaX</a>
         </div>
