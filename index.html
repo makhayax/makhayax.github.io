@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MakhayaX | Making rental history count</title>
+<meta name="description" content="MakhayaX makes renting easier for landlords, tenants and rental agents across South African townships, with rental payment history and digital rent receipts.">
+<meta property="og:title" content="MakhayaX | Making rental history count">
+<meta property="og:description" content="Simple tools for landlords, tenants and rental agents in South African townships.">
+<style>
+  :root { --green:#1f4a3a; --green-dark:#163528; --gold:#c9a96e; --cream:#f6f3ec; --ink:#1c2420; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--cream); line-height:1.6; }
+  a { color:inherit; }
+  header { background:var(--green); color:#fff; padding:20px 24px; }
+  .nav { max-width:1000px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; }
+  .logo { display:flex; align-items:center; gap:10px; font-weight:700; font-size:1.25rem; text-decoration:none; }
+  .logo-mark { width:36px; height:36px; border-radius:10px; background:#fff; color:var(--green); display:grid; place-items:center; font-weight:800; position:relative; }
+  .logo-mark::after { content:""; position:absolute; bottom:7px; width:7px; height:7px; background:var(--gold); border-radius:1px; }
+  .hero { background:var(--green); color:#fff; padding:56px 24px 80px; }
+  .hero-inner { max-width:1000px; margin:0 auto; }
+  .eyebrow { text-transform:uppercase; letter-spacing:.14em; font-size:.78rem; opacity:.8; }
+  h1 { font-size:clamp(2rem, 5vw, 3.2rem); line-height:1.15; margin:12px 0 16px; }
+  .hero p.lead { font-size:1.15rem; max-width:560px; opacity:.92; }
+  .btns { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+  .btn { display:inline-block; padding:14px 22px; border-radius:10px; font-weight:600; text-decoration:none; }
+  .btn-primary { background:var(--gold); color:var(--green-dark); }
+  .btn-outline { border:1.5px solid rgba(255,255,255,.6); color:#fff; }
+  .btn:hover { filter:brightness(1.07); }
+  section { padding:64px 24px; }
+  .wrap { max-width:1000px; margin:0 auto; }
+  h2 { font-size:1.8rem; margin-bottom:10px; color:var(--green); }
+  .sub { color:#4a5650; max-width:620px; margin-bottom:32px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:18px; }
+  .card { background:#fff; border-radius:14px; padding:24px; border:1px solid #e4dfd3; }
+  .num { display:inline-grid; place-items:center; width:30px; height:30px; border-radius:50%; background:var(--green); color:#fff; font-size:.85rem; font-weight:700; margin-bottom:12px; }
+  .card h3 { margin-bottom:6px; }
+  .who { background:#fff; }
+  .app-frame { width:100%; min-height:720px; border:1px solid #e4dfd3; border-radius:14px; background:#fff; }
+  .note { font-size:.9rem; color:#5d6862; margin-top:10px; }
+  footer { background:var(--green-dark); color:#dfe8e3; padding:36px 24px; font-size:.95rem; }
+  footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="#"><span class="logo-mark">M</span> MakhayaX</a>
+    <a class="btn btn-outline" style="padding:9px 16px" href="#start">Get started</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Township rental solutions</div>
+    <h1>Making rental history count.</h1>
+    <p class="lead">Simple tools for landlords, tenants and rental agents across South African townships. Good tenants deserve a record that follows them when they move.</p>
+    <div class="btns">
+      <a class="btn btn-primary" href="#start">Try MakhayaX</a>
+      <a class="btn btn-outline" href="https://wa.me/27684804970" target="_blank" rel="noopener">Chat on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>What MakhayaX does</h2>
+    <p class="sub">Finding a tenant is one thing. Finding one you can trust is another. MakhayaX gives both sides a clear, shared record.</p>
+    <div class="cards">
+      <div class="card"><span class="num">01</span><h3>Rental payment history</h3><p>A clear record of rent payments, shared with the tenant's permission.</p></div>
+      <div class="card"><span class="num">02</span><h3>Digital rent receipts</h3><p>Proof of payment checked and a receipt issued every month.</p></div>
+      <div class="card"><span class="num">03</span><h3>Easier screening</h3><p>Landlords and agents can see a tenant's track record instead of relying on word of mouth.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="who">
+  <div class="wrap">
+    <h2>Who it's for</h2>
+    <div class="cards">
+      <div class="card"><h3>Landlords</h3><p>Keep track of who paid, issue receipts, and choose tenants with confidence.</p></div>
+      <div class="card"><h3>Tenants</h3><p>Build a rental record that proves you pay on time, wherever you move next.</p></div>
+      <div class="card"><h3>Rental agents</h3><p>Manage properties and screen applicants with less paperwork.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <h2>Get started</h2>
+    <p class="sub">MakhayaX is in early testing and free to try. Open the app to get started, or chat to us on WhatsApp if you have questions.</p>
+    <div class="btns">
+      <a class="btn" style="background:var(--green);color:#fff" href="https://script.google.com/macros/s/AKfycbxoYTIA-O9gly23zgBagU_oS_bQm3OLDSBnFYcz42YSQETO4vVvvq7u4TY4lxPm78FL/exec" target="_blank" rel="noopener">Open the MakhayaX app</a>
+      <a class="btn" style="border:1.5px solid var(--green);color:var(--green)" href="https://wa.me/27684804970" target="_blank" rel="noopener">Chat on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><strong>MakhayaX</strong><br>Johannesburg, South Africa</div>
+    <div>WhatsApp: <a href="https://wa.me/27684804970">+27 68 480 4970</a><br>Email: <a href="mailto:makhayax0@gmail.com">makhayax0@gmail.com</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
